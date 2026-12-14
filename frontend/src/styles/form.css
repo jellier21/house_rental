@@ -1,0 +1,87 @@
+/* 共用：登录/注册/表单页样式 */
+.page {
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 0 16px;
+  font-family: sans-serif;
+}
+.card {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 32px 28px;
+  background: #fff;
+}
+.card h2 {
+  margin: 0 0 24px;
+  text-align: center;
+}
+.field {
+  margin-bottom: 16px;
+}
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #5f6368;
+}
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: #1a73e8;
+}
+button[type='submit'],
+.card > button {
+  width: 100%;
+  padding: 10px;
+  background: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.error {
+  color: #c5221f;
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+.back {
+  display: inline-block;
+  margin-top: 16px;
+  color: #5f6368;
+  font-size: 13px;
+  text-decoration: none;
+}
+.back:hover {
+  color: #1a73e8;
+}
+.hint {
+  text-align: center;
+  font-size: 13px;
+  color: #5f6368;
+  margin-top: 14px;
+}
+.hint a {
+  color: #1a73e8;
+  text-decoration: none;
+}

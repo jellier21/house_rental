@@ -1,0 +1,26 @@
+# 上传目录安全防护
+# 目的：上传的图片目录禁止执行任何脚本（PHP/其他），
+#      防止攻击者上传伪装成图片的脚本并直接访问执行（教材第9章安全约束 + 需求规约 02 §8）。
+# Apache 环境生效；Nginx 环境需在站点配置中同样禁止该目录解析 PHP（见 README/部署说明）。
+
+# 关闭 PHP 解析引擎（mod_php 环境）
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+# 移除 PHP 处理器（mod_php / php_fpm 环境）
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # 任何以 .php 结尾的请求一律拒绝
+    RewriteRule \.php$ - [F,L]
+</IfModule>
+
+# 禁止直接浏览目录（防止看到其他人上传的文件列表）
+Options -Indexes
